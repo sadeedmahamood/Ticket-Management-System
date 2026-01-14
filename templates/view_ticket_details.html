@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Ticket</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+        .ticket-card {
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        .label {
+            font-weight: 600;
+            color: #495057;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4>Ticket Details</h4>
+        <a href="{% url 'home' %}" class="btn btn-secondary btn-sm">
+            <i class="fa fa-arrow-left"></i> Back
+        </a>
+    </div>
+
+    <!-- Ticket Info -->
+    <div class="card ticket-card p-4 mb-4">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <span class="label">Ticket Title</span>
+                <p>{{ticket.title}}</p>
+            </div>
+            <div class="col-md-3">
+                <span class="label">Priority</span>
+                <p class="badge bg-danger">{{ticket.priority}}</p>
+            </div>
+            <div class="col-md-3">
+                <span class="label">Status</span>
+                <p class="badge bg-warning text-dark">{{ticket.status}}</p>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <span class="label">Description</span>
+            <p>
+                {{ticket.description}}
+            </p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <span class="label">Created By</span>
+                <p>{{ticket.created_by}}</p>
+            </div>
+            <div class="col-md-6">
+                <span class="label">Created On</span>
+                <p>{{ticket.created_at}}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comments Section -->
+    <h5 class="mb-3">Comments</h5>
+        {% if comments %}
+            <div class="mb-3">
+                {% for comment in comments %}
+                    <strong>{{ comment.author.username }}</strong>
+                    <p>{{ comment.message }}</p>
+                    <hr>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-muted">No comments yet.</p>
+        {% endif %}
+
+
+
+        <!-- Add Comment -->
+        <hr>
+        <h6>Add Comment</h6>
+        <form method="post" action="{% url 'view_ticket' ticket.pk %}">
+            {% csrf_token %}
+            <div class="mb-3">
+                <textarea class="form-control"
+                        rows="3"
+                        name="message"
+                        placeholder="Write your comment here..."></textarea>
+            </div>
+            <button class="btn btn-primary">
+                <i class="fa fa-paper-plane"></i> Submit
+            </button>
+        </form>
+    </div>
+
+
+</div>
+
+</body>
+</html>

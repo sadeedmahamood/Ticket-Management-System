@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Ticket Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .navbar {
+            background-color: #1f2933;
+        }
+
+        .navbar-brand,
+        .navbar-text,
+        .navbar a {
+            color: #ffffff !important;
+        }
+
+        .dashboard-container {
+            padding: 50px;
+        }
+
+        .admin-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 35px 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease;
+            height: 100%;
+        }
+
+        .admin-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .admin-card h4 {
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .admin-card p {
+            color: #6c757d;
+            margin-bottom: 25px;
+        }
+
+        .btn-admin {
+            font-weight: 500;
+            padding: 10px 22px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid px-4">
+        <span class="navbar-brand">Ticket Management System</span>
+
+        <div class="ms-auto d-flex align-items-center">
+            <span class="navbar-text me-4">
+                Admin Panel
+            </span>
+            <a href="{% url 'logout_view' %}" class="btn btn-outline-light btn-sm">
+                Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Dashboard Content -->
+<div class="dashboard-container container-fluid">
+    <div class="row g-4">
+
+        <!-- All Tickets -->
+        <div class="col-md-6 col-lg-4">
+            <div class="admin-card">
+                <h4>All Tickets</h4>
+                <p>View and manage all tickets across the system.</p>
+                <a href="{% url 'home' %}" class="btn btn-primary btn-admin">
+                    Go
+                </a>
+            </div>
+        </div>
+
+        <!-- Assign Tickets -->
+        <div class="col-md-6 col-lg-4">
+            <div class="admin-card">
+                <h4>Assign Tickets</h4>
+                <p>Assign tickets to agents for resolution.</p>
+                <a href="#" class="btn btn-primary btn-admin">
+                    Go
+                </a>
+            </div>
+        </div>
+
+        <!-- Manage Users -->
+        <div class="col-md-6 col-lg-4">
+            <div class="admin-card">
+                <h4>Manage Users</h4>
+                <p>Create, update, or deactivate users and agents.</p>
+                <a href="#" class="btn btn-primary btn-admin">
+                    Go
+                </a>
+            </div>
+        </div>
+
+        <!-- Reports -->
+        <div class="col-md-6 col-lg-4">
+            <div class="admin-card">
+                <h4>Reports</h4>
+                <p>View ticket statistics and performance metrics.</p>
+                <a href="#" class="btn btn-primary btn-admin">
+                    Go
+                </a>
+            </div>
+        </div>
+
+        <!-- System Settings -->
+        <div class="col-md-6 col-lg-4">
+            <div class="admin-card">
+                <h4>System Settings</h4>
+                <p>Configure priorities, statuses, and system rules.</p>
+                <a href="#" class="btn btn-primary btn-admin">
+                    Go
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket Comments</title>
+</head>
+<body>
+
+    <h2>Ticket Details</h2>
+    <p><strong>Title:</strong> {{ ticket.title }}</p>
+    <p><strong>Description:</strong> {{ ticket.description }}</p>
+    <p><strong>Status:</strong> {{ ticket.status }}</p>
+    <hr>
+
+    <h3>Comments</h3>
+
+    {% if comments %}
+        <ul>
+            {% for comment in comments %}
+                <li>
+                    <strong>{{ comment.author.username }}</strong><br>
+                    {{ comment.message }}<br>
+                    <small>{{ comment.created_at }}</small>
+                </li>
+                <br>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No comments yet.</p>
+    {% endif %}
+
+    <hr>
+
+    <h3>Add a Comment</h3>
+
+    <form method="post">
+        {% csrf_token %}
+        <textarea name="message" rows="4" cols="50" placeholder="Write your comment here..."></textarea>
+        <br><br>
+        <button type="submit">Submit Comment</button>
+    </form>
+
+    <br>
+    <a href="{% url 'home' %}">Back to Home</a>
+
+</body>
+</html>

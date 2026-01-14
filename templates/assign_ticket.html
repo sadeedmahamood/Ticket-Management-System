@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assign Ticket - Admin Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .navbar {
+            background-color: #1f2933;
+        }
+
+        .navbar-brand,
+        .navbar-text,
+        .navbar a {
+            color: #ffffff !important;
+        }
+
+        .page-container {
+            padding: 50px;
+        }
+
+        .assign-card {
+            max-width: 720px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .assign-card h4 {
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .ticket-detail {
+            margin-bottom: 12px;
+        }
+
+        .ticket-detail strong {
+            display: inline-block;
+            width: 140px;
+            color: #495057;
+        }
+
+        .btn-assign {
+            padding: 10px 30px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid px-4">
+        <span class="navbar-brand">Ticket Management System</span>
+
+        <div class="ms-auto d-flex align-items-center">
+            <span class="navbar-text me-4">
+                Admin Panel
+            </span>
+            <a href="{% url 'logout_view' %}" class="btn btn-outline-light btn-sm">
+                Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Content -->
+<div class="page-container container-fluid">
+    <div class="assign-card">
+
+        <h4>Assign Ticket</h4>
+
+        <div class="ticket-detail">
+            <strong>Title:</strong> {{ ticket.title }}
+        </div>
+
+        <div class="ticket-detail mb-4">
+            <strong>Description:</strong> {{ ticket.description }}
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-4">
+                <label for="agent_id" class="form-label fw-semibold">
+                    Select Agent
+                </label>
+                <select
+                    name="agent_id"
+                    id="agent_id"
+                    class="form-select"
+                    required
+                >
+                    {% for agent in agents %}
+                        <option value="{{ agent.id }}">
+                            {{ agent.username }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-assign">
+                Assign Ticket
+            </button>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>
